@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelayPay — AI Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo"><span>Relay</span><span>Pay</span></a>
+      <ul class="nav-links">
+        <li><a href="#">Products</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#" class="active">Support</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#" class="link">Contact Sales</a>
+        <button class="btn-primary">Get Started</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── TAB BAR ── -->
+  <div class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab-btn active" data-tab="support">Support</button>
+      <button class="tab-btn" data-tab="escalations">Escalation Logs</button>
+    </div>
+  </div>
+
+  <!-- ── SUPPORT TAB PANEL ── -->
+  <div class="tab-panel" id="tab-support">
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <span class="hero-label">AI Customer Support</span>
+    <h1>Speak to Relay, RelayPay's AI support agent</h1>
+    <p>Get instant answers about transfers, invoicing, compliance, and account management. Available around the clock.</p>
+
+    <div class="call-wrap">
+      <button class="call-btn" id="callBtn">
+        <!-- Microphone SVG icon -->
+        <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8"  y1="23" x2="16" y2="23"/>
+        </svg>
+        <span id="callLabel">Start a support call</span>
+      </button>
+      <p class="status-line" id="statusLine"></p>
+    </div>
+
+    <p class="trust-line">Secure &middot; Available 24/7 &middot; Powered by verified documentation</p>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how">
+    <h2 class="section-heading">How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 1</div>
+        <h3>Ask your question</h3>
+        <p>Speak naturally. Relay understands context and handles follow-up questions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 2</div>
+        <h3>Relay retrieves the answer</h3>
+        <p>Relay searches RelayPay's verified documentation in real time and responds accurately.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 3</div>
+        <h3>Escalation when needed</h3>
+        <p>For complex issues, Relay arranges a support call with a specialist and books your appointment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TOPICS ── -->
+  <section class="topics">
+    <h2 class="section-heading">Common support topics</h2>
+    <div class="chips">
+      <span class="chip">Transfer fees &amp; pricing</span>
+      <span class="chip">Onboarding &amp; verification</span>
+      <span class="chip">Payout timelines</span>
+      <span class="chip">Failed or delayed transactions</span>
+      <span class="chip">Invoice management</span>
+      <span class="chip">Compliance requirements</span>
+      <span class="chip">Account management</span>
+      <span class="chip">Multi-currency support</span>
+    </div>
+  </section>
+
+  </div><!-- /tab-support -->
+
+  <!-- ── ESCALATION LOGS TAB PANEL ── -->
+  <div class="tab-panel tab-panel--hidden" id="tab-escalations">
+    <div class="logs-wrap">
+
+      <div class="logs-head">
+        <div>
+          <h2 class="logs-title">Escalation Logs</h2>
+          <p class="logs-subtitle">All escalation records raised by the support agent</p>
+        </div>
+        <button class="btn-refresh" id="refreshBtn">Refresh</button>
+      </div>
+
+      <div id="logsContent" class="logs-content">
+        <!-- Table rendered by JS -->
+      </div>
+
+    </div>
+  </div><!-- /tab-escalations -->
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="logo" style="font-size:15px"><span>Relay</span><span>Pay</span></span>
+        <span>&copy; 2026 RelayPay. All rights reserved.</span>
+      </div>
+      <div class="footer-right">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <p class="footer-powered">Powered by VAPI &middot; Built with n8n</p>
+  </footer>
+
+  <!--
+    VAPI Web SDK — UMD bundle that exposes window.Vapi globally.
+    Source: https://github.com/balacodeio/Vapi-Web-UMD
+    Replace the two placeholder values in vapi.js before going live.
+  -->
+  <script src="https://cdn.jsdelivr.net/gh/balacodeio/Vapi-Web-UMD@latest/dist/latest/vapi-web-bundle.min.js"></script>
+  <script src="vapi.js"></script>
+
+  <!-- ── ESCALATION LOGS LOGIC ── -->
+  <script>
+    const LOGS_URL = 'https://cohort2pod1.app.n8n.cloud/webhook/d7ee1382-be8d-4177-bdca-5d18d54c7b42';
+
+    const tabBtns     = document.querySelectorAll('.tab-btn');
+    const tabPanels   = document.querySelectorAll('.tab-panel');
+    const logsContent = document.getElementById('logsContent');
+    const refreshBtn  = document.getElementById('refreshBtn');
+
+    let logsFetched = false;
+
+    // ── Tab switching ──────────────────────────────────────────
+    tabBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        tabBtns.forEach(function(b) { b.classList.remove('active'); });
+        tabPanels.forEach(function(p) { p.classList.add('tab-panel--hidden'); });
+
+        btn.classList.add('active');
+        var target = document.getElementById('tab-' + btn.dataset.tab);
+        target.classList.remove('tab-panel--hidden');
+
+        if (btn.dataset.tab === 'escalations' && !logsFetched) {
+          fetchLogs();
+        }
+      });
+    });
+
+    refreshBtn.addEventListener('click', fetchLogs);
+
+    // ── Fetch + render ─────────────────────────────────────────
+    function fetchLogs() {
+      logsFetched = false;
+      logsContent.innerHTML = '<p class="logs-state">Loading escalation records...</p>';
+
+      fetch(LOGS_URL)
+        .then(function(res) {
+          if (!res.ok) throw new Error('Server returned ' + res.status);
+          return res.json();
+        })
+        .then(function(data) {
+          console.log('[Escalation] Raw response:', data);
+
+          // n8n can return data in several shapes — normalise to a flat array
+          var records = [];
+          if (Array.isArray(data)) {
+            // Shape A: [{...}, ...]  — plain array
+            // Shape B: [{json:{...}}, ...]  — n8n internal format
+            records = data.map(function(item) {
+              return (item && item.json) ? item.json : item;
+            });
+          } else if (data && typeof data === 'object') {
+            // Shape C: wrapped object — look for a nested array key
+            var inner = data.data || data.results || data.records || data.items;
+            if (Array.isArray(inner)) {
+              records = inner;
+            } else {
+              // Shape D: single flat object — wrap it so the table renders one row
+              records = [data];
+            }
+          }
+
+          records = records.filter(Boolean);
+
+          if (records.length === 0) {
+            logsContent.innerHTML = '<p class="logs-state">No escalation records found.</p>';
+            return;
+          }
+          var sorted = records.slice().sort(function(a, b) {
+            var ta = new Date(a.timestamp || a.created_at || a.date || 0);
+            var tb = new Date(b.timestamp || b.created_at || b.date || 0);
+            return tb - ta;
+          });
+          logsContent.innerHTML = renderTable(sorted);
+          logsFetched = true;
+        })
+        .catch(function(err) {
+          logsContent.innerHTML =
+            '<p class="logs-state logs-state--error">Could not load records — ' +
+            escapeHtml(err.message) + '</p>';
+        });
+    }
+
+    // ── Helpers ────────────────────────────────────────────────
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleString('en-GB', {
+          day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+      } catch (e) { return iso || ''; }
+    }
+
+    function truncate(str, max) {
+      if (!str) return '';
+      return str.length > max ? str.slice(0, max) + '...' : str;
+    }
+
+    function categoryBadge(cat) {
+      var map = { account: 'badge--red', compliance: 'badge--orange', dispute: 'badge--yellow' };
+      var key  = (cat || '').toLowerCase();
+      var cls  = map[key] || 'badge--grey';
+      return '<span class="badge ' + cls + '">' + escapeHtml(cat || 'other') + '</span>';
+    }
+
+    function statusBadge(status) {
+      var map = { 'open': 'badge--blue', 'in progress': 'badge--orange', 'closed': 'badge--green' };
+      var key  = (status || '').toLowerCase();
+      var cls  = map[key] || 'badge--grey';
+      return '<span class="badge ' + cls + '">' + escapeHtml(status || '') + '</span>';
+    }
+
+    function renderTable(records) {
+      var rows = records.map(function(r) {
+        // Support both naming conventions (camelCase from spec, snake_case from n8n)
+        var id       = r.escalationId  || r.escalation_ID  || r.escalation_id  || r.id || '';
+        var ts       = r.timestamp     || r.createdAt      || r.created_at    || r.date || '';
+        var name     = r.userName      || r.name                               || '';
+        var email    = r.userEmail     || r.email                              || '';
+        var cat      = r.category                                               || '';
+        var reason   = r.escalationReason || r.reason                          || '';
+        var prefTime = r.preferredTime || r.preferred_time                     || '';
+        var status   = r.status                                                 || '';
+        var booked   = r.callBooked    || r.call_booked                        || '';
+
+        return '<tr>' +
+          '<td class="mono">'    + escapeHtml(id)                             + '</td>' +
+          '<td>'                 + escapeHtml(formatDate(ts))                  + '</td>' +
+          '<td>'                 + escapeHtml(name)                            + '</td>' +
+          '<td>'                 + escapeHtml(email)                           + '</td>' +
+          '<td>'                 + categoryBadge(cat)                          + '</td>' +
+          '<td class="issue-cell" title="' + escapeHtml(reason) + '">'        +
+                                   escapeHtml(truncate(reason, 60))            + '</td>' +
+          '<td>'                 + escapeHtml(formatDate(prefTime))            + '</td>' +
+          '<td>'                 + statusBadge(status)                         + '</td>' +
+          '<td>'                 + escapeHtml(booked)                          + '</td>' +
+          '</tr>';
+      }).join('');
+
+      return '<div class="table-wrap">' +
+        '<table class="logs-table">' +
+          '<thead><tr>' +
+            '<th>Escalation ID</th>' +
+            '<th>Timestamp</th>' +
+            '<th>Customer Name</th>' +
+            '<th>Customer Email</th>' +
+            '<th>Category</th>' +
+            '<th>Issue Summary</th>' +
+            '<th>Preferred Call Time</th>' +
+            '<th>Status</th>' +
+            '<th>Call Booked</th>' +
+          '</tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+        '</div>';
+    }
+  </script>
+
+</body>
+</html>

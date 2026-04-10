@@ -1,0 +1,522 @@
+/* ─────────────────────────────────────────
+   RelayPay AI Support — Stylesheet
+   Brand: Deep Blue #1A3C6E | Teal #1A7F8E
+───────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #1A3C6E;
+  --teal:    #1A7F8E;
+  --bg:      #F5F6F8;
+  --surface: #FFFFFF;
+  --text:    #1A1A2E;
+  --muted:   #6B7280;
+  --border:  #E5E7EB;
+  --radius:  10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+
+/* ── NAVIGATION ─────────────────────── */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+}
+.logo span:first-child { color: var(--blue); }
+.logo span:last-child  { color: var(--teal); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin-left: 8px;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color .15s;
+}
+.nav-links a:hover  { color: var(--text); }
+.nav-links a.active {
+  color: var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding-bottom: 2px;
+}
+
+.nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.nav-actions .link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color .15s;
+}
+.nav-actions .link:hover { color: var(--text); }
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.btn-primary:hover { background: #152f58; }
+
+
+/* ── HERO ───────────────────────────── */
+.hero {
+  background: var(--surface);
+  padding: 80px 24px 88px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  max-width: 640px;
+  margin: 0 auto 16px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 480px;
+  margin: 0 auto 40px;
+}
+
+.trust-line {
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+
+
+/* ── CALL BUTTON ────────────────────── */
+.call-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.call-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--surface);
+  color: var(--blue);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.call-btn:hover { background: #f0f4fa; }
+
+/* Active / connected */
+.call-btn.active {
+  border-color: var(--teal);
+  color: var(--teal);
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+/* Ended */
+.call-btn.ended {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(26,127,142,.25); }
+  50%       { box-shadow: 0 0 0 6px rgba(26,127,142,0);   }
+}
+
+.mic-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.status-line {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+  transition: color .2s;
+}
+.status-line.active { color: var(--teal); }
+
+
+/* ── HOW IT WORKS ───────────────────── */
+.how {
+  background: var(--surface);
+  padding: 72px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue);
+  text-align: center;
+  margin-bottom: 48px;
+  letter-spacing: -0.2px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.step {
+  padding: 0 32px;
+  border-right: 1px solid var(--border);
+}
+.step:last-child { border-right: none; }
+
+.step-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.step h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.step p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+
+/* ── TOPICS ─────────────────────────── */
+.topics {
+  background: var(--bg);
+  padding: 72px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 6px;
+}
+
+
+/* ── FOOTER ─────────────────────────── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 28px 24px;
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-left {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-right {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 20px;
+}
+.footer-right a { transition: color .15s; }
+.footer-right a:hover { color: var(--text); }
+
+.footer-powered {
+  max-width: 1120px;
+  margin: 12px auto 0;
+  font-size: 12px;
+  color: #9CA3AF;
+  text-align: center;
+}
+
+
+/* ── RESPONSIVE ─────────────────────── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .step {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 32px;
+  }
+  .step:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .footer-inner  { flex-direction: column; text-align: center; }
+  .footer-right  { justify-content: center; }
+}
+
+
+/* ── TAB BAR ─────────────────────────── */
+.tab-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 60px;
+  z-index: 90;
+}
+
+.tab-bar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+}
+
+.tab-btn {
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+}
+
+
+/* ── TAB PANELS ──────────────────────── */
+.tab-panel--hidden { display: none; }
+
+
+/* ── ESCALATION LOGS PANEL ───────────── */
+.logs-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+.logs-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.logs-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -0.2px;
+}
+
+.logs-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.btn-refresh {
+  flex-shrink: 0;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--surface);
+  border: 1.5px solid var(--blue);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-refresh:hover { background: #f0f4fa; }
+
+
+/* ── LOGS TABLE ──────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 960px;
+}
+
+.logs-table thead {
+  background: #F9FAFB;
+  border-bottom: 1px solid var(--border);
+}
+
+.logs-table th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.logs-table td {
+  padding: 12px 14px;
+  color: var(--text);
+  vertical-align: middle;
+  border-top: 1px solid var(--border);
+}
+
+.logs-table tbody tr:nth-child(even) td { background: #FAFBFC; }
+.logs-table tbody tr:hover td { background: #F0F4FA; }
+
+.issue-cell {
+  max-width: 220px;
+  color: var(--muted);
+}
+
+.mono {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+
+/* ── BADGES ──────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--red    { background: #FEE2E2; color: #991B1B; }
+.badge--orange { background: #FFEDD5; color: #9A3412; }
+.badge--yellow { background: #FEF9C3; color: #854D0E; }
+.badge--grey   { background: #F3F4F6; color: #374151; }
+.badge--blue   { background: #DBEAFE; color: #1E40AF; }
+.badge--green  { background: #D1FAE5; color: #065F46; }
+
+
+/* ── LOGS EMPTY / LOADING / ERROR ────── */
+.logs-state {
+  padding: 56px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.logs-state--error { color: #991B1B; }
+
+
+/* ── RESPONSIVE (escalation) ─────────── */
+@media (max-width: 768px) {
+  .logs-head { flex-direction: column; }
+  .btn-refresh { align-self: flex-start; }
+}
